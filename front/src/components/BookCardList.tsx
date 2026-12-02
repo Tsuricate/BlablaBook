@@ -1,53 +1,36 @@
-import {
-  Box,
-  Heading,
-  ScrollArea,
-  Separator,
-  SimpleGrid,
-  useBreakpointValue,
-} from '@chakra-ui/react';
+import { Box, Grid, Heading, ScrollArea, useBreakpointValue } from '@chakra-ui/react';
 import BookCard from './BookCard';
 import BookCardSkeleton from './BookCardSkeleton';
 import type { Book, GoogleBook } from '../types/book';
+
+const CAROUSEL_ITEM_WIDTH = { base: '140px', md: '170px' };
 
 interface BookCardListProps {
   title?: string;
   books: (Book | GoogleBook)[];
   wrap?: boolean;
   isLoading?: boolean;
-  singleColumnMobile?: boolean;
 }
 
-const BookCardList = ({
-  title,
-  books,
-  wrap = true,
-  isLoading = false,
-  singleColumnMobile = false,
-}: BookCardListProps) => {
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const skeletonCount = isMobile ? 2 : 6;
+const BookCardList = ({ title, books, wrap = true, isLoading = false }: BookCardListProps) => {
+  const skeletonCount = useBreakpointValue({ base: 4, md: wrap ? 12 : 6 }) ?? 4;
 
-  const minChildWidth = { base: singleColumnMobile ? '100%' : '140px', md: '150px' };
-  const boxWidth = { base: singleColumnMobile ? '100%' : '150px', md: '200px' };
-
-  const renderSkeletons = () =>
-    Array.from({ length: skeletonCount }).map((_, index) => (
-      <BookCardSkeleton key={index} wrap={wrap} />
-    ));
-
-  const renderBooks = () =>
-    books.map((book) => (
-      <Box key={book.id} w={boxWidth}>
-        {singleColumnMobile && <Separator display={{ base: 'block', md: 'none' }} my={4} />}
-        <BookCard book={book} />
-      </Box>
-    ));
-
-  const content = isLoading ? renderSkeletons() : renderBooks();
+  const items = isLoading
+    ? Array.from({ length: skeletonCount }, (_, index) => (
+        <BookCardSkeleton key={index} wrap={wrap} />
+      ))
+    : books.map((book) =>
+        wrap ? (
+          <BookCard key={book.id} book={book} />
+        ) : (
+          <Box key={book.id} flexShrink={0} w={CAROUSEL_ITEM_WIDTH}>
+            <BookCard book={book} />
+          </Box>
+        )
+      );
 
   return (
-    <Box overflowX={wrap ? 'visible' : 'auto'}>
+    <Box>
       {title && (
         <Box mb={4}>
           <Heading
@@ -68,33 +51,35 @@ const BookCardList = ({
         </Box>
       )}
 
-      <Box
-        overflowX={wrap ? 'visible' : 'auto'}
-        css={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        pt={{ md: 1 }}
-      >
-        {wrap ? (
-          <SimpleGrid
-            display={singleColumnMobile && isMobile ? 'grid' : 'flex'}
-            flexFlow="wrap"
-            minChildWidth={minChildWidth}
-            gap={6}
-            mt={4}
-          >
-            {content}
-          </SimpleGrid>
-        ) : (
+      {wrap ? (
+        <Grid
+          templateColumns={{
+            base: 'repeat(auto-fill, minmax(140px, 1fr))',
+            md: 'repeat(auto-fill, minmax(170px, 1fr))',
+          }}
+          justifyContent="space-between"
+          columnGap={{ base: 4, md: 6 }}
+          rowGap={{ base: 8, md: 10 }}
+        >
+          {items}
+        </Grid>
+      ) : (
+        <Box
+          overflowX="auto"
+          css={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          pt={{ md: 1 }}
+        >
           <ScrollArea.Root height="auto" scrollBehavior="smooth" variant="hover" size="xs">
             <ScrollArea.Viewport>
               <ScrollArea.Content display="flex" gap={6} pb={{ base: 1, md: 4 }} pl={1}>
-                {content}
+                {items}
               </ScrollArea.Content>
             </ScrollArea.Viewport>
 
             <ScrollArea.Scrollbar orientation="horizontal" />
           </ScrollArea.Root>
-        )}
-      </Box>
+        </Box>
+      )}
     </Box>
   );
 };

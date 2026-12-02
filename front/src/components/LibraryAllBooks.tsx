@@ -31,7 +31,6 @@ const LibraryAllBooks = () => {
         <>
           <BookCardList
             books={books}
-            singleColumnMobile
             isLoading={collectionBooks.items.length === 0 && collectionBooks.loading}
           />
           <div ref={sentinelRef} />
