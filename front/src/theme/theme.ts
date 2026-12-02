@@ -77,6 +77,7 @@ const config = defineConfig({
             value: { _light: 'rgba(201,138,46,0.18)', _dark: 'rgba(224,164,88,0.10)' },
           },
           accentText: { value: { _light: '#9A6416', _dark: '#E0A458' } },
+          band: { value: { _light: '#E5DACF', _dark: '{colors.gray.800}' } },
         },
       },
     },

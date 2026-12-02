@@ -24,7 +24,9 @@
     "collections": {
       "label": "Collections",
       "read": "Lus",
-      "wishlist": "Envie de lire"
+      "wishlist": "Envie de lire",
+      "bookCount_one": "{{count}} livre",
+      "bookCount_other": "{{count}} livres"
     },
     "addBook": "Ajouter un livre",
     "addBookToLibrary": "Ajouter ce livre à ma blibliothèque",

@@ -3,6 +3,7 @@ import BookCard from './BookCard';
 import ScrollRow from './ScrollRow';
 import type { GoogleBook } from '../types/book';
 import { getCollectionTheme } from '../utils/themeUtils';
+import { CAROUSEL_ITEM_WIDTH } from '../constants/library';
 
 type CollectionSectionProps = {
   themeKey: string;
@@ -46,7 +47,7 @@ const CollectionSection = ({ themeKey, title, books, index }: CollectionSectionP
         <Box flex="1" minW={0}>
           <ScrollRow>
             {books.map((book) => (
-              <Box key={book.id} flexShrink={0} w={{ base: '150px', md: '200px' }}>
+              <Box key={book.id} flexShrink={0} w={CAROUSEL_ITEM_WIDTH}>
                 <BookCard book={book} />
               </Box>
             ))}

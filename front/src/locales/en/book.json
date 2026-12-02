@@ -24,7 +24,9 @@
     "collections": {
       "label": "Collections",
       "read": "Read",
-      "wishlist": "Wishlist"
+      "wishlist": "Wishlist",
+      "bookCount_one": "{{count}} book",
+      "bookCount_other": "{{count}} books"
     },
     "addBook": "Add a book",
     "addBookToLibrary": "Add this book to my library",
