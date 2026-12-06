@@ -1,5 +1,5 @@
 import type { Response } from 'express';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import type { AuthRequest } from '../middlewares/auth.middleware';
 import { z } from 'zod';
 
 import {

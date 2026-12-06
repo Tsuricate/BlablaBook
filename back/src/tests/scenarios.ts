@@ -4,7 +4,7 @@ import {
   createTestPublisher,
   createTestBook,
   createUserBook,
-  LibraryScenarioOverrides,
+  type LibraryScenarioOverrides,
 } from './factories';
 
 export const createLibraryScenario = async (overrides: LibraryScenarioOverrides = {}) => {

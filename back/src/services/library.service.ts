@@ -1,13 +1,13 @@
 import {
-  Author,
-  Category,
+  type Author,
+  type Category,
   Prisma,
   prisma,
   type ReadingStatus,
   type UserBook,
 } from '../utils/prisma.utils';
 import type { UserBookWithDetails, UserBookPk, BookWithRelations } from '../types/userBook.types';
-import { GoogleBook } from './googleBooks.service';
+import type { GoogleBook } from './googleBooks.service';
 import { cleanImageLinks, cleanOtherBookData } from '../utils/cleanSanitizedData.utils';
 import { simplifyCategories } from '../utils/book.utils';
 
