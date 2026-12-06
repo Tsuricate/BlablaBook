@@ -78,6 +78,28 @@ const config = defineConfig({
           },
           accentText: { value: { _light: '#9A6416', _dark: '#E0A458' } },
           band: { value: { _light: '#E5DACF', _dark: '{colors.gray.800}' } },
+          modal: { value: { _light: '{colors.light.100}', _dark: '#20201E' } },
+          modalBorder: { value: { _light: '{colors.light.300}', _dark: 'rgba(255,255,255,0.08)' } },
+          elevated: { value: { _light: '{colors.light.50}', _dark: '{colors.ui.raised}' } },
+          fieldBorder: { value: { _light: '{colors.light.300}', _dark: 'rgba(255,255,255,0.12)' } },
+          danger: { value: { _light: '#B3382C', _dark: '#F08A7E' } },
+          dangerSoft: {
+            value: { _light: 'rgba(179,56,44,0.10)', _dark: 'rgba(240,138,126,0.12)' },
+          },
+        },
+      },
+      shadows: {
+        modal: {
+          value: {
+            _light: '0 18px 50px rgba(61,51,40,0.12)',
+            _dark: '0 18px 50px rgba(0,0,0,0.35)',
+          },
+        },
+        modalTop: {
+          value: {
+            _light: '0 -18px 50px rgba(61,51,40,0.12)',
+            _dark: '0 -18px 50px rgba(0,0,0,0.35)',
+          },
         },
       },
     },

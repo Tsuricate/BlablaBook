@@ -33,7 +33,6 @@ const BookDetails = () => {
   const { id } = useParams();
   const [book, setBook] = useState<Book | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [bookLoading, setBookLoading] = useState(true);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [showAllCategories, setShowAllCategories] = useState(false);
 
@@ -41,7 +40,6 @@ const BookDetails = () => {
 
   const imageSrc = book ? getBookImageByScreen(book.imageLinks) : null;
   const hasRealImage = !!imageSrc;
-  const showSkeleton = bookLoading || (hasRealImage && !imageLoaded);
   const visibleCategories = showAllCategories ? book?.categories : book?.categories?.slice(0, 3);
 
   useEffect(() => {
@@ -57,8 +55,6 @@ const BookDetails = () => {
         });
       } catch (error) {
         console.error('Error fetching book:', error);
-      } finally {
-        setBookLoading(false);
       }
     };
     fetchBook();

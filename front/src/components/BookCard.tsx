@@ -34,10 +34,7 @@ const BookCard = ({ book }: BookCardProps) => {
   };
 
   const updateBookLocally = (bookId: number) => {
-    setUpdatedBook((prev) => ({
-      ...prev,
-      bookId,
-    }));
+    setUpdatedBook((prev) => ({ ...prev, id: bookId }));
   };
 
   return (

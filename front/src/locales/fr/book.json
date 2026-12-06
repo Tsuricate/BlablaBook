@@ -39,6 +39,7 @@
     "addToLibrary": "Ajouter à votre bibliothèque",
     "chooseCollection": "Choisir une collection",
     "addSuccess": "Le livre \"{{title}}\" a bien été ajouté à votre collection \"{{status}}\"",
+    "moveSuccess": "Le livre \"{{title}}\" a bien été déplacé vers la collection \"{{status}}\"",
     "deleteSuccess": "Le livre a bien été supprimé de votre bibliothèque",
     "deleteError": "Impossible de supprimer le livre. Veuillez réessayer.",
     "deleteConfirm": {

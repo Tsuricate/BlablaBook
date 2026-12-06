@@ -10,24 +10,13 @@ const DrawerShell = ({ title, subtitle, children }: DrawerShellProps) => (
   <Drawer.Content
     maxW="100%"
     borderTopRadius="2xl"
-    bg={{ _light: 'light.100', _dark: '#20201E' }}
+    bg="ui.modal"
     border="1px solid"
-    borderColor={{ _light: 'light.300', _dark: 'rgba(255,255,255,0.06)' }}
-    boxShadow={{
-      _light: '0 -18px 50px rgba(61,51,40,0.12)',
-      _dark: '0 -18px 50px rgba(0,0,0,0.35)',
-    }}
+    borderColor="ui.modalBorder"
+    boxShadow="modalTop"
     overflow="hidden"
   >
-    <Box
-      w="40px"
-      h="4px"
-      mt={3}
-      mb={3}
-      mx="auto"
-      borderRadius="full"
-      bg={{ _light: 'light.400', _dark: 'rgba(255,255,255,0.10)' }}
-    />
+    <Box w="40px" h="4px" mt={3} mb={3} mx="auto" borderRadius="full" bg="ui.border" />
 
     <Drawer.Header px={8} pt={3} pb={2}>
       <Drawer.Title

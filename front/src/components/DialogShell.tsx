@@ -13,13 +13,10 @@ const DialogShell = ({ title, subtitle, children, footer, width = '300' }: Dialo
     <Dialog.Content
       maxW={width}
       borderRadius="2xl"
-      bg={{ _light: 'light.100', _dark: '#20201E' }}
+      bg="ui.modal"
       border="1px solid"
-      borderColor={{ _light: 'light.300', _dark: 'rgba(255,255,255,0.08)' }}
-      boxShadow={{
-        _light: '0 18px 50px rgba(61,51,40,0.12)',
-        _dark: '0 18px 50px rgba(0,0,0,0.35)',
-      }}
+      borderColor="ui.modalBorder"
+      boxShadow="modal"
       overflow="hidden"
     >
       {title && (
