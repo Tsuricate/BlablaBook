@@ -1,12 +1,8 @@
-export interface Book {
-  id: string;
+interface BookData {
   googleBookId: string;
-  googleId: string;
   title: string;
   description?: string;
   authors: string[];
-  averageRating?: number;
-  status: Status;
   imageLinks?: {
     smallThumbnail?: string;
     thumbnail?: string;
@@ -19,15 +15,29 @@ export interface Book {
   language?: string;
   pageCount?: number;
   publisher?: string;
+  publishedDate?: string | null;
   isbn13?: string;
   isbn10?: string;
 }
 
-export interface UserBook {
+interface UserBookState {
+  status?: Status;
+  rating?: number;
+  startedAt?: Date;
+  finishedAt?: Date;
+}
+export interface UserBook extends UserBookState {
   userId: number;
   bookId: number;
-  status: Status;
   book: Book;
+}
+
+export interface Book extends BookData, Partial<UserBookState> {
+  id: number;
+}
+
+export interface GoogleBook extends BookData {
+  id: string;
 }
 
 export interface AddBookPayload {
@@ -40,3 +50,4 @@ export interface AddBookPayload {
 }
 
 export type Status = 'wishlist' | 'read';
+export type LibraryAction = 'add' | 'edit' | 'rate';

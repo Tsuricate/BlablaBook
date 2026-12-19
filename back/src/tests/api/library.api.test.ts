@@ -6,7 +6,7 @@ import { createLibraryScenario, createMultiLibraryScenario } from '../scenarios'
 import { generateTestToken } from '../helpers/generateTestToken';
 import { createTestBook, createTestPublisher, createTestUser } from '../factories';
 
-import { getBookById, GoogleBook } from '../../services/googleBooks.service';
+import { getBookById, type GoogleBook } from '../../services/googleBooks.service';
 import { createAuthCookie } from '../helpers/auth';
 import { createAuthenticatedClient } from '../helpers/testClient';
 
@@ -35,8 +35,6 @@ const mockGoogleBook: GoogleBook = {
   isbn13: '9791021055148',
   pageCount: 109,
   categories: ['Biography & Autobiography'],
-  averageRating: undefined,
-  ratingCount: undefined,
   imageLinks: {
     smallThumbnail: 'http://img',
     thumbnail: 'http://img',
