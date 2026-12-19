@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { Box, Flex, Image, useBreakpointValue } from '@chakra-ui/react';
+import { Box, Flex, Image } from '@chakra-ui/react';
 import Header from '../Header';
 
 type PageLayoutProps = {
@@ -9,15 +9,16 @@ type PageLayoutProps = {
   imagePosition?: 'top' | 'left';
 };
 
+const COMPACT_IMAGE_HEIGHT = 'clamp(160px, 25vh, 300px)';
+const DESKTOP_IMAGE_HEIGHT = '32vh';
+const DESKTOP_IMAGE_WIDTH = '32vw';
+
 export const PageLayout: React.FC<PageLayoutProps> = ({
   imageSrc,
   imagePosition = 'top',
   children,
 }) => {
-  const imageSize = useBreakpointValue({ base: 25, md: 32 });
-  const flexDirection = { base: 'column', md: imagePosition === 'left' ? 'row' : 'column' };
-  const imageHeight = `${imageSize}vh`;
-  const imageWidth = `${imageSize}vw`;
+  const flexDirection = { base: 'column', lg: imagePosition === 'left' ? 'row' : 'column' };
 
   return (
     <Flex direction={flexDirection} width="100%" position="relative">
@@ -27,27 +28,36 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
       <Box
         flexShrink={0}
-        width={{ base: '100%', md: imagePosition === 'left' ? imageWidth : '100%' }}
+        width={{ base: '100%', lg: imagePosition === 'left' ? DESKTOP_IMAGE_WIDTH : '100%' }}
         height={{
-          base: imageHeight,
-          md: imagePosition === 'left' ? '100vh' : imageHeight,
+          base: COMPACT_IMAGE_HEIGHT,
+          lg: imagePosition === 'left' ? 'auto' : DESKTOP_IMAGE_HEIGHT,
         }}
+        minH={{ lg: imagePosition === 'left' ? '100vh' : undefined }}
         position="relative"
       >
-        <Image src={imageSrc} alt="Page image" objectFit="cover" width="100%" height="100%" />
+        <Image
+          src={imageSrc}
+          alt="Page image"
+          objectFit="cover"
+          position="absolute"
+          inset={0}
+          width="100%"
+          height="100%"
+        />
         <Box position="absolute" inset={0} bg="blackAlpha.500" pointerEvents="none" />
       </Box>
 
       <Box
         flex="1"
-        mt={{ base: '-24px', md: imagePosition === 'top' ? '-32px' : 0 }}
-        ml={{ md: imagePosition === 'left' ? '-32px' : 0 }}
+        mt={{ base: '-24px', lg: imagePosition === 'top' ? '-32px' : 0 }}
+        ml={{ lg: imagePosition === 'left' ? '-32px' : 0 }}
         borderColor="ui.border"
-        borderTopWidth={{ base: '1px', md: imagePosition === 'top' ? '1px' : 0 }}
+        borderTopWidth={{ base: '1px', lg: imagePosition === 'top' ? '1px' : 0 }}
         borderTopLeftRadius="3xl"
-        borderTopRightRadius={{ base: '3xl', md: imagePosition === 'top' ? '3xl' : 0 }}
-        borderLeftWidth={{ base: 0, md: imagePosition === 'left' ? '1px' : '0' }}
-        borderBottomLeftRadius={{ base: 0, md: imagePosition === 'left' ? '3xl' : 0 }}
+        borderTopRightRadius={{ base: '3xl', lg: imagePosition === 'top' ? '3xl' : 0 }}
+        borderLeftWidth={{ base: 0, lg: imagePosition === 'left' ? '1px' : '0' }}
+        borderBottomLeftRadius={{ base: 0, lg: imagePosition === 'left' ? '3xl' : 0 }}
         paddingX={{ base: 5, md: 10 }}
         paddingY={{ base: 5, md: 8 }}
         bg="ui.page"

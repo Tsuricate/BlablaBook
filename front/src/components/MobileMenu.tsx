@@ -13,7 +13,7 @@ const MobileMenu = () => {
   return (
     <Flex
       as="nav"
-      display={{ base: 'flex', md: 'none' }}
+      display={{ base: 'flex', lg: 'none' }}
       position="fixed"
       left={0}
       right={0}

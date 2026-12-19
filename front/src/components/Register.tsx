@@ -7,10 +7,13 @@ import MobileMenu from './MobileMenu';
 import AuthCard from './AuthCard';
 import FormField from './FormField';
 import { useRegisterForm } from '../hooks/useRegisterForm';
-import homeImage from '../assets/homePageImage.jpg';
+import registerImageLight from '../assets/registerImageLight.jpg';
+import registerImageDark from '../assets/registerImageDark.jpg';
+import { useColorMode } from './ui/color-mode';
 
 const Register = () => {
   const { t } = useTranslation('auth');
+  const { colorMode } = useColorMode();
 
   const {
     userInfos,
@@ -25,7 +28,10 @@ const Register = () => {
   } = useRegisterForm();
 
   return (
-    <PageLayout imageSrc={homeImage} imagePosition="left">
+    <PageLayout
+      imageSrc={colorMode === 'dark' ? registerImageDark : registerImageLight}
+      imagePosition="left"
+    >
       <AuthCard
         title={t('register.title')}
         subtitle={t('register.subtitle')}

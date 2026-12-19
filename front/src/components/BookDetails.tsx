@@ -14,6 +14,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
+import { useColorMode } from './ui/color-mode';
 
 import { PageLayout } from './layouts/PageLayout';
 import MobileMenu from './MobileMenu';
@@ -22,7 +23,8 @@ import ExpandableDescription from './ExpandableDescription';
 
 import { IoChevronDown, IoChevronUp } from 'react-icons/io5';
 import { BookCoverPlaceholder } from './BookCoverPlaceholder';
-import bookDetail from '../assets/bookDetail.webp';
+import bookDetailsImageLight from '../assets/bookDetailsImageLight.jpg';
+import bookDetailsImageDark from '../assets/bookDetailsImageDark.jpg';
 
 import { getBookImageByScreen } from '../utils/bookUtils';
 import { axiosAuth } from '../utils/axiosAuth';
@@ -32,6 +34,7 @@ import BookLibraryActions from './BookLibraryActions';
 const BookDetails = () => {
   const { id } = useParams();
   const [book, setBook] = useState<Book | null>(null);
+  const { colorMode } = useColorMode();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [showAllCategories, setShowAllCategories] = useState(false);
@@ -71,12 +74,16 @@ const BookDetails = () => {
   };
 
   return (
-    <PageLayout imageSrc={bookDetail} imagePosition="left">
+    <PageLayout
+      imageSrc={colorMode === 'dark' ? bookDetailsImageDark : bookDetailsImageLight}
+      imagePosition="left"
+    >
       <Flex
         direction={{ base: 'column', md: 'row' }}
         align="center"
         height="100%"
-        mt={{ base: '-100px', md: '40px' }}
+        mt={{ base: '-100px', md: 0 }}
+        pt={{ md: '40px' }}
         transform={{ base: 'translateY(0)', md: `translateX(-${25 * 0.5}vw)` }}
         pb={{ base: 20, md: 2 }}
       >

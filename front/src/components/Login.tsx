@@ -12,7 +12,9 @@ import { toaster } from './ui/toaster';
 import { PasswordInput } from '../components/ui/password-input';
 import { RiArrowRightLine } from 'react-icons/ri';
 import LoginSchema from '../schema/login.schema';
-import homeImage from '../assets/homePageImage.jpg';
+import registerImageLight from '../assets/registerImageLight.jpg';
+import registerImageDark from '../assets/registerImageDark.jpg';
+import { useColorMode } from './ui/color-mode';
 import { initCsrf } from '../utils/csrf';
 
 type LoginFormValues = z.infer<typeof LoginSchema>;
@@ -20,6 +22,7 @@ type LoginErrorResponse = Partial<Record<keyof LoginFormValues, string>>;
 
 const Login = () => {
   const { t } = useTranslation('auth');
+  const { colorMode } = useColorMode();
   const { setUser } = useCurrentUser();
 
   const [userInfos, setUserInfos] = useState<LoginFormValues>({
@@ -108,7 +111,10 @@ const Login = () => {
   };
 
   return (
-    <PageLayout imageSrc={homeImage} imagePosition="left">
+    <PageLayout
+      imageSrc={colorMode === 'dark' ? registerImageDark : registerImageLight}
+      imagePosition="left"
+    >
       <AuthCard
         title={t('login.title')}
         subtitle={t('login.subtitle')}

@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
 import { Stack } from '@chakra-ui/react';
+import { useColorMode } from './ui/color-mode';
 
 import { useCurrentCollection } from '../hooks/useCurrentCollection';
 import { PageLayout } from './layouts/PageLayout';
 import MobileMenu from './MobileMenu';
 import SearchBar from './SearchBar';
 
-import homeImage from '../assets/homePageImageDark.jpg';
 import LibraryTabs from './LibraryTabs';
 import BookPanel from './BookPanel';
 import CollectionHeader from './CollectionHeader';
+import libraryImageDark from '../assets/libraryImageDark.jpg';
+import libraryImageLight from '../assets/libraryImageLight.jpg';
 
 const LibraryPage = () => {
   const [searchValue, setSearchValue] = useState('');
+  const { colorMode } = useColorMode();
   const currentCollection = useCurrentCollection();
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +40,7 @@ const LibraryPage = () => {
   };
 
   return (
-    <PageLayout imageSrc={homeImage}>
+    <PageLayout imageSrc={colorMode === 'dark' ? libraryImageDark : libraryImageLight}>
       <Stack gap={6} pb={{ base: 20, md: 2 }}>
         <SearchBar
           searchValue={searchValue}

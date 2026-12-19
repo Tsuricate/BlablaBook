@@ -20,8 +20,8 @@ const AuthCard = ({ title, subtitle, onSubmit, footer, children }: AuthCardProps
   <Flex
     justify="center"
     px={{ base: 0, md: 4 }}
-    pt={{ base: 2, md: 'clamp(96px, 14vh, 220px)' }}
-    pb={{ base: 20, md: 12 }}
+    pt={{ base: 2, lg: 'clamp(96px, 14vh, 220px)' }}
+    pb={{ base: 20, lg: 12 }}
   >
     <Box
       as="form"

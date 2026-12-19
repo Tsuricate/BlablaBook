@@ -1,7 +1,8 @@
 import { Box, Button, Flex, Heading, Text } from '@chakra-ui/react';
 import ChangeLanguages from '../ChangeLanguages';
 import { PageLayout } from '../layouts/PageLayout';
-import homeImage from '../../assets/homePageImage.jpg';
+import accountImageLight from '../../assets/accountImageLight.jpg';
+import accountImageDark from '../../assets/accountImageDark.jpg';
 import MobileMenu from '../MobileMenu';
 import { Toaster } from '../ui/toaster';
 import AccountEditForm from './AccountEditForm';
@@ -12,16 +13,21 @@ import AccountSettingRow from './AccountSettingRow';
 import { LuLogOut, LuSettings2 } from 'react-icons/lu';
 import { useAccountActions } from '../../hooks/useAccountActions';
 import { useTranslation } from 'react-i18next';
+import { useColorMode } from '../ui/color-mode';
 
 const AccountPage = () => {
   const form = useAccountForm();
   const actions = useAccountActions();
+  const { colorMode } = useColorMode();
   const { t } = useTranslation('account');
   const { handleLogoutClick } = actions;
   const { user, isEditing, handleEditClick } = form;
 
   return (
-    <PageLayout imageSrc={homeImage} imagePosition="left">
+    <PageLayout
+      imageSrc={colorMode === 'dark' ? accountImageDark : accountImageLight}
+      imagePosition="left"
+    >
       <Box maxW="760px" w="100%" mx="auto" pt={{ base: 4, md: 24 }} pb={24} px={{ base: 4, md: 6 }}>
         <Flex align="center" gap={6}>
           <Flex
