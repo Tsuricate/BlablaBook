@@ -1,5 +1,4 @@
-import { Show, Box, Flex, HStack, Text, Heading, Separator } from '@chakra-ui/react';
-import { useBreakpointValue } from '@chakra-ui/react';
+import { Show, Box, Flex, HStack, Heading, useBreakpointValue } from '@chakra-ui/react';
 import { LiaCompass } from 'react-icons/lia';
 import { TbBookFilled } from 'react-icons/tb';
 import { BsPersonCircle } from 'react-icons/bs';
@@ -20,30 +19,26 @@ const Header = ({ imagePosition }: HeaderProps) => {
   const { user, isLoggedIn } = useCurrentUser();
   const { pathname } = useLocation();
   const { colorMode } = useColorMode();
-  const isDesktop = useBreakpointValue({ base: false, md: true });
+  const isDesktop = useBreakpointValue({ base: false, lg: true });
+  const isWide = useBreakpointValue({ base: false, xl: true });
 
-  const isDarkTextMode = imagePosition === 'left' && colorMode === 'light' && isDesktop;
-  const darkHeaderColor = isDarkTextMode ? '#26231F' : 'white';
+  const isLeft = imagePosition === 'left';
+  const isLogoOnImage = isLeft && isDesktop && !isWide;
+  const isDarkTextMode = isLeft && colorMode === 'light' && isDesktop;
 
-  const NavSeparator = () => (
-    <Separator
-      orientation="vertical"
-      height="5"
-      borderColor={darkHeaderColor}
-      borderWidth="1.5px"
-    />
-  );
+  const darkHeaderColor = isDarkTextMode ? 'ui.text' : 'white';
+  const logoColor = isLogoOnImage ? 'white' : darkHeaderColor;
 
   return (
     <>
       <Flex p={4} align="center">
-        <Box flex="1" display={{ base: 'none', md: 'block' }} />
+        <Box flex="1" display={isLogoOnImage ? 'none' : { base: 'none', lg: 'block' }} />
 
-        <Box flex="1" display="flex" justifyContent="center" ml={{ base: 0, md: 0 }}>
+        <Box flex="1" display="flex" justifyContent={isLogoOnImage ? 'flex-start' : 'center'}>
           <Heading
             fontFamily="Marcellus SC"
-            fontSize={{ base: '3xl', md: '4xl', lg: '5xl' }}
-            color={darkHeaderColor}
+            fontSize={{ base: '3xl', md: '4xl', lg: isLeft ? '4xl' : '5xl', xl: '5xl' }}
+            color={logoColor}
             letterSpacing={2}
           >
             BlablaBook
@@ -53,30 +48,29 @@ const Header = ({ imagePosition }: HeaderProps) => {
         <HStack flex="1" justify="flex-end" gap={4}>
           <ThemeToggle />
 
-          <HStack gap={6} display={{ base: 'none', md: 'flex' }}>
-            <NavLink to="/" icon={LiaCompass} iconColor={darkHeaderColor}>
-              <Text color={darkHeaderColor} whiteSpace="nowrap">
-                {t('nav.discover')}
-              </Text>
+          <HStack
+            gap={1}
+            p={1}
+            borderRadius="full"
+            display={{ base: 'none', lg: 'flex' }}
+            borderWidth="1px"
+            borderColor={isDarkTextMode ? 'ui.border' : 'whiteAlpha.300'}
+            bg={isDarkTextMode ? 'ui.surface' : 'blackAlpha.300'}
+            backdropFilter={isDarkTextMode ? undefined : 'blur(10px)'}
+          >
+            <NavLink to="/" icon={LiaCompass} onImage={!isDarkTextMode}>
+              {t('nav.discover')}
             </NavLink>
-            <NavSeparator />
-            <NavLink to="/library" icon={TbBookFilled} iconColor={darkHeaderColor}>
-              <Text whiteSpace="nowrap" color={darkHeaderColor}>
-                {t('nav.library')}
-              </Text>
+            <NavLink to="/library" icon={TbBookFilled} onImage={!isDarkTextMode}>
+              {t('nav.library')}
             </NavLink>
-            <NavSeparator />
             {isLoggedIn ? (
-              <NavLink to="/account" icon={BsPersonCircle} iconColor={darkHeaderColor}>
-                <Text whiteSpace="nowrap" color={darkHeaderColor}>
-                  {user?.username}
-                </Text>
+              <NavLink to="/account" icon={BsPersonCircle} onImage={!isDarkTextMode}>
+                {user?.username}
               </NavLink>
             ) : (
-              <NavLink to="/login" icon={BsPersonCircle} iconColor={darkHeaderColor}>
-                <Text whiteSpace="nowrap" color={darkHeaderColor}>
-                  {t('nav.login')}
-                </Text>
+              <NavLink to="/login" icon={BsPersonCircle} onImage={!isDarkTextMode}>
+                {t('nav.login')}
               </NavLink>
             )}
           </HStack>

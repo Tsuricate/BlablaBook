@@ -13,7 +13,7 @@ import {
   registerUser,
   type UserError,
 } from '../services/auth.service';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import type { AuthRequest } from '../middlewares/auth.middleware';
 import { clearCookiesUser } from '../utils/clearAuthCookies';
 import { Prisma } from '../../generated/prisma/client';
 

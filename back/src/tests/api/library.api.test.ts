@@ -6,7 +6,7 @@ import { createLibraryScenario, createMultiLibraryScenario } from '../scenarios'
 import { generateTestToken } from '../helpers/generateTestToken';
 import { createTestBook, createTestPublisher, createTestUser } from '../factories';
 
-import { getBookById, GoogleBook } from '../../services/googleBooks.service';
+import { getBookById, type GoogleBook } from '../../services/googleBooks.service';
 import { createAuthCookie } from '../helpers/auth';
 import { createAuthenticatedClient } from '../helpers/testClient';
 

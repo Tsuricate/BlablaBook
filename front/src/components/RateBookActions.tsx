@@ -19,7 +19,7 @@ const RateBookActions = ({
   onReadingDatesChange,
   onCloseAction,
 }: RateBookActionsProps) => {
-  const { t } = useTranslation(['common', 'book']);
+  const { t, i18n } = useTranslation(['common', 'book']);
   const { updateBookRating } = useLibraryActions();
 
   const [rating, setRating] = useState<number>(book.rating ?? 0);
@@ -32,32 +32,30 @@ const RateBookActions = ({
 
   const [startedAt, finishedAt] = readingDateRange;
 
-  const bookIdToUpdate = book.bookId ?? book.id;
-
   const handleRatingBook = async () => {
-    if (isSubmitting || !bookIdToUpdate) return;
+    if (isSubmitting) return;
 
     try {
       setIsSubmitting(true);
       const res = await updateBookRating({
-        bookId: bookIdToUpdate,
+        bookId: book.id,
         rating,
         startedAt: startedAt?.toString(),
         finishedAt: finishedAt?.toString(),
       });
 
-      if (res?.success) {
-        onRatingChange?.(rating);
-        onReadingDatesChange?.(
-          startedAt ? new Date(startedAt.toString()) : undefined,
-          finishedAt ? new Date(finishedAt.toString()) : undefined
-        );
-      }
-    } catch (err: any) {
-      console.log('Error updating book rating:', err);
+      if (!res?.success) throw new Error('updateBookRating a échoué');
+
+      onRatingChange?.(rating);
+      onReadingDatesChange?.(
+        startedAt ? new Date(startedAt.toString()) : undefined,
+        finishedAt ? new Date(finishedAt.toString()) : undefined
+      );
+      onCloseAction();
+    } catch (err) {
+      console.error('Error updating book rating:', err);
     } finally {
       setIsSubmitting(false);
-      onCloseAction();
     }
   };
 
@@ -65,39 +63,29 @@ const RateBookActions = ({
     <Stack gap={8}>
       <Stack
         align="center"
-        gap={4}
-        py={8}
+        gap={3}
+        py={6}
         borderRadius="3xl"
-        bg={{ _light: 'light.50', _dark: '#282825' }}
+        bg={{ _light: 'ui.surface', _dark: 'ui.raised' }}
       >
-        <Text
-          fontFamily="heading"
-          fontSize="md"
-          fontWeight="medium"
-          letterSpacing="wide"
-          color={{ _light: 'brown.700', _dark: '#E8DFD6' }}
-        >
+        <Text fontFamily="heading" fontSize="md" color="ui.muted">
           {rating ? t('book:rating.myRating') : t('book:rating.rateBook')}
         </Text>
 
-        <BookRating value={rating} onChange={(value) => setRating(value)} />
+        <BookRating value={rating} onChange={setRating} />
 
-        <Text
-          fontSize="lg"
-          fontWeight="bold"
-          fontFamily="heading"
-          color={{ _light: 'brown.700', _dark: '#F2EDE4' }}
-        >
-          {rating > 0 ? `${rating} / 5` : '—'}
+        <Text fontFamily="heading" color="ui.text" lineHeight="1" aria-live="polite">
+          <Text as="span" fontSize="lg" fontWeight="medium">
+            {rating > 0 ? rating.toLocaleString(i18n.language) : '—'}
+          </Text>
+          <Text as="span" fontSize="md" color="ui.muted">
+            {' '}
+            / 5
+          </Text>
         </Text>
       </Stack>
 
-      <Stack
-        gap={5}
-        pt={7}
-        borderTop="1px solid"
-        borderColor={{ _light: 'brown.200', _dark: 'rgba(255,255,255,0.08)' }}
-      >
+      <Stack gap={5} pt={7} borderTop="1px solid" borderColor="ui.border">
         <ReadingDateRange
           readingDateRange={readingDateRange}
           setReadingDateRange={setReadingDateRange}

@@ -1,4 +1,4 @@
-import { DatePicker, Flex, Portal, Stack, Text, parseDate, type DateValue } from '@chakra-ui/react';
+import { DatePicker, Flex, Portal, Text, parseDate, type DateValue } from '@chakra-ui/react';
 import { useTranslation } from 'react-i18next';
 import { LuCalendar } from 'react-icons/lu';
 
@@ -8,11 +8,9 @@ type ReadingDateRangeProps = {
 };
 
 const ReadingDateRange = ({ readingDateRange, setReadingDateRange }: ReadingDateRangeProps) => {
-  const { t } = useTranslation('book');
-  const { i18n } = useTranslation();
-  const locale = i18n.language === 'fr' ? 'fr-FR' : 'en-US';
-  const today = new Date().toISOString().split('T')[0];
-  const maxDate = parseDate(today);
+  const { t, i18n } = useTranslation(['book', 'common']);
+  const locale = i18n.language.startsWith('fr') ? 'fr-FR' : 'en-US';
+  const maxDate = parseDate(new Date().toLocaleDateString('en-CA'));
 
   return (
     <DatePicker.Root
@@ -28,11 +26,7 @@ const ReadingDateRange = ({ readingDateRange, setReadingDateRange }: ReadingDate
         <Flex align="center" gap={1}>
           <Text>{t('book:rating.readingDate')}</Text>
 
-          <Text
-            fontSize="small"
-            fontWeight="400"
-            color={{ _light: 'brown.600', _dark: 'light.600' }}
-          >
+          <Text fontSize="small" fontWeight="400" color="ui.muted">
             · {t('common:optional')}
           </Text>
         </Flex>

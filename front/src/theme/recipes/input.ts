@@ -2,40 +2,41 @@ import { defineRecipe } from '@chakra-ui/react';
 
 export const inputRecipe = defineRecipe({
   base: {
-    borderRadius: '2xl',
+    borderRadius: 'xl',
     fontSize: 'sm',
     fontFamily: 'var(--chakra-fonts-body)',
-    color: { _light: 'brown.800', _dark: 'neutral.300' },
-    boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1)',
-    _placeholder: {
-      color: { _light: 'brown.600', _dark: 'brown.400' },
+    color: 'ui.text',
+    bg: 'ui.page',
+    border: '1px solid',
+    borderColor: { _light: 'rgba(61,51,40,0.18)', _dark: 'rgba(255,255,255,0.10)' },
+    boxShadow: 'none',
+    _placeholder: { color: 'ui.muted' },
+    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+    _focus: {
+      outline: 'none',
+      borderColor: { _light: 'rgba(201,138,46,0.6)', _dark: 'rgba(224,164,88,0.6)' },
+      boxShadow: {
+        _light: '0 0 0 3px rgba(201,138,46,0.15)',
+        _dark: '0 0 0 3px rgba(224,164,88,0.15)',
+      },
     },
-    bg: { _light: 'light.50', _dark: 'brown.850' },
+    _autofill: {
+      WebkitTextFillColor: 'var(--chakra-colors-ui-text)',
+      caretColor: 'var(--chakra-colors-ui-text)',
+      boxShadow: '0 0 0 1000px var(--chakra-colors-ui-page) inset',
+      transition: 'background-color 9999s ease-out 0s',
+    },
+    _disabled: { opacity: 0.7, cursor: 'not-allowed' },
   },
   variants: {
     variant: {
-      primary: {
-        bg: { _light: 'light.50', _dark: 'brown.800' },
-      },
+      primary: {},
       searchBar: {
+        bg: 'ui.surface',
         paddingInline: 6,
         paddingY: 7,
-        border: '1px solid',
-        borderColor: { _light: '#f8f8f8', _dark: 'rgb(255 255 255 / 10%);' },
-        boxShadow: {
-          _light:
-            'inset 3px 3px 8px rgba(122, 111, 93, 0.18), inset -3px -3px 10px rgba(255, 255, 255, 0.65)',
-          _dark: '0 6px 20px rgba(0,0,0,0.5)',
-        },
-        transition: 'all 0.2s ease',
-        _focus: {
-          outline: 'none',
-          boxShadow: {
-            _light:
-              'inset 4px 4px 10px rgba(122, 111, 93, 0.22), inset -4px -4px 12px rgba(255, 255, 255, 0.75)',
-            _dark: '0 0 0 3px rgba(200,180,150,0.2)',
-          },
-        },
+        borderColor: 'ui.border',
+        boxShadow: { _light: '0 1px 2px rgba(0,0,0,0.04)', _dark: 'none' },
       },
     },
   },

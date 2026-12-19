@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import type { Book, LibraryAction } from '../types/book';
+import type { Status, LibraryAction } from '../types/book';
 import { Button, IconButton, Box, Text, useBreakpointValue, Stack, VStack } from '@chakra-ui/react';
 
 import { GoPlusCircle } from 'react-icons/go';
@@ -14,19 +14,20 @@ import { useLocation } from 'react-router';
 interface BookActionTriggerProps {
   variant?: 'icon' | 'button';
   currentAction: LibraryAction;
-  book: Book;
+  status?: Status;
+  rating?: number;
   onOpenAction: (action: LibraryAction) => void;
 }
 
 const BookActionTrigger = ({
   currentAction,
   variant = 'button',
-  book,
+  status,
+  rating,
   onOpenAction,
 }: BookActionTriggerProps) => {
   const { t } = useTranslation(['book', 'common']);
   const { pathname } = useLocation();
-  const { status, rating } = book;
   const isLibraryPage = pathname.startsWith('/library');
   const isMobile = useBreakpointValue({ base: true, md: false });
   const isLibraryMobile = isLibraryPage && isMobile;
@@ -37,8 +38,9 @@ const BookActionTrigger = ({
         return variant === 'button' ? (
           <Button
             alignSelf="start"
-            variant="category"
-            width="full"
+            variant="primary"
+            width={{ base: 'full', md: 'auto' }}
+            px={8}
             onClick={(e) => {
               e.stopPropagation();
               onOpenAction('add');

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import axios from 'axios';
 
 import { searchBooks } from '../services/googleBooks.service';
-import { AuthRequest } from '../middlewares/auth.middleware';
+import type { AuthRequest } from '../middlewares/auth.middleware';
 import { formatBook } from '../services/library.service';
 import { ensureBookExists } from '../services/book.service';
 import { getUserBook } from '../services/userBook.service';

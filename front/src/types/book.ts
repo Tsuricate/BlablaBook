@@ -15,28 +15,29 @@ interface BookData {
   language?: string;
   pageCount?: number;
   publisher?: string;
+  publishedDate?: string | null;
   isbn13?: string;
   isbn10?: string;
 }
 
-export interface GoogleBook extends BookData {
-  id: string;
-}
-
-export interface Book extends BookData {
-  id: number;
-  status: Status;
+interface UserBookState {
+  status?: Status;
   rating?: number;
   startedAt?: Date;
   finishedAt?: Date;
 }
-
-export interface UserBook {
+export interface UserBook extends UserBookState {
   userId: number;
   bookId: number;
-  status: Status;
-  rating: number;
   book: Book;
+}
+
+export interface Book extends BookData, Partial<UserBookState> {
+  id: number;
+}
+
+export interface GoogleBook extends BookData {
+  id: string;
 }
 
 export interface AddBookPayload {

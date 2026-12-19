@@ -1,4 +1,4 @@
-import { defineSlotRecipe, RatingGroup, useSlotRecipe } from '@chakra-ui/react';
+import { defineSlotRecipe, Icon, RatingGroup, useSlotRecipe } from '@chakra-ui/react';
 import { ratingGroupAnatomy } from '@chakra-ui/react/anatomy';
 import { PiStar, PiStarFill, PiStarHalfFill } from 'react-icons/pi';
 
@@ -12,7 +12,7 @@ const bookRatingRecipe = defineSlotRecipe({
   base: {
     control: { gap: 2 },
     item: {
-      color: { _light: 'brown.300', _dark: '#5F5F59' },
+      color: 'ui.muted',
       transition: 'transform 0.15s ease',
       _hover: { transform: 'translateY(-2px) scale(1.08)' },
     },
@@ -37,17 +37,17 @@ const BookRating = ({ value, onChange }: BookRatingProps) => {
             items.map((item) => (
               <RatingGroup.Item key={item} index={item} css={styles.item}>
                 <RatingGroup.ItemContext>
-                  {({ half, highlighted }) => {
-                    if (half) {
-                      return <PiStarHalfFill size="2.5rem" color="#D8CBBF" />;
-                    }
-
-                    return highlighted ? (
-                      <PiStarFill size="2.5rem" color="#D8CBBF" />
+                  {({ half, highlighted }) =>
+                    half || highlighted ? (
+                      <Icon boxSize={10} color="ui.accent">
+                        {half ? <PiStarHalfFill /> : <PiStarFill />}
+                      </Icon>
                     ) : (
-                      <PiStar size="2.5rem" color="currentColor" />
-                    );
-                  }}
+                      <Icon boxSize={10} opacity={0.45}>
+                        <PiStar />
+                      </Icon>
+                    )
+                  }
                 </RatingGroup.ItemContext>
               </RatingGroup.Item>
             ))

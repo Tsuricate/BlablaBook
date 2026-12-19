@@ -16,44 +16,89 @@ export const buttonRecipe = defineRecipe({
   },
   variants: {
     variant: {
+      base: {
+        borderRadius: 'xl',
+        fontSize: 'sm',
+        fontFamily: 'var(--chakra-fonts-body)',
+        color: 'ui.text',
+        boxShadow: 'none',
+        _placeholder: { color: 'ui.muted' },
+        bg: 'ui.page',
+        border: '1px solid',
+        borderColor: 'ui.border',
+        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+        _focus: {
+          outline: 'none',
+          borderColor: { _light: 'rgba(201,138,46,0.6)', _dark: 'rgba(224,164,88,0.6)' },
+          boxShadow: {
+            _light: '0 0 0 3px rgba(201,138,46,0.15)',
+            _dark: '0 0 0 3px rgba(224,164,88,0.15)',
+          },
+        },
+        _disabled: { opacity: 0.7, cursor: 'not-allowed' },
+      },
       primary: {
         h: '44px',
-        px: 4,
+        px: 5,
         borderRadius: 'xl',
-        bg: { _light: 'light.200', _dark: 'gray.850' },
-        color: { _light: 'brown.800', _dark: 'light.100' },
+        bg: { _light: '#D9A04A', _dark: 'ui.accent' },
+        color: { _light: '#2A1D0B', _dark: '#1A1612' },
+        fontWeight: '600',
+        border: 'none',
+        _hover: { bg: { _light: '#D49A3F', _dark: '#EBB36A' } },
+        _disabled: { opacity: 0.4 },
+      },
+      secondary: {
+        h: '44px',
+        px: 5,
+        gap: 2,
+        borderRadius: 'xl',
+        bg: 'ui.raised',
+        color: 'ui.text',
         fontWeight: '600',
         border: '1px solid',
-        borderColor: {
-          _light: 'light.400',
-          _dark: 'rgba(255,255,255,0.12)',
-        },
-
+        borderColor: { _light: 'rgba(61,51,40,0.25)', _dark: 'rgba(255,255,255,0.18)' },
+        _hover: { borderColor: 'ui.accent' },
+      },
+      danger: {
+        h: '44px',
+        px: 5,
+        borderRadius: 'xl',
+        bg: 'transparent',
+        color: { _light: '#B3382C', _dark: '#F08A7E' },
+        fontWeight: '600',
+        border: '1px solid transparent',
         _hover: {
-          bg: { _light: 'light.300', _dark: 'gray.800' },
-        },
-
-        _disabled: {
-          opacity: 0.4,
+          borderColor: { _light: 'rgba(179,56,44,0.5)', _dark: 'rgba(240,138,126,0.5)' },
+          bg: { _light: 'rgba(179,56,44,0.06)', _dark: 'rgba(240,138,126,0.08)' },
         },
       },
       category: {
-        borderRadius: 'xl',
-        px: 6,
-        py: 5,
-        color: { _light: 'light.50', _dark: 'light.100' },
-        bg: { _light: 'light.600', _dark: 'gray.850' },
-        backgroundImage: {
-          _light: 'linear-gradient(135deg, rgba(255,255,255,0.18), rgba(0,0,0,0.03))',
-          _dark: 'linear-gradient(135deg, rgba(255,255,255,0.06), rgba(0,0,0,0.18))',
-        },
+        borderRadius: 'full',
+        fontWeight: '500',
+        bg: { _light: 'ui.surface', _dark: 'ui.accentSoft' },
+        borderColor: { _light: 'rgba(61,51,40,0.14)', _dark: 'rgba(224,164,88,0.22)' },
+        boxShadow: { _light: '0 1px 2px rgba(61,51,40,0.06)', _dark: 'none' },
+        color: 'ui.text',
         border: '1px solid',
-        borderColor: { _light: 'rgba(255,255,255,0.22)', _dark: 'rgba(255,255,255,0.08)' },
-        _hover: {
-          transform: 'translateY(-2px)',
-          boxShadow: 'xs',
+        transition: 'background-color 0.2s ease, border-color 0.2s ease',
+        px: 5,
+        pl: 2,
+        py: 5,
+        gap: 2.5,
+        '& svg': {
+          boxSizing: 'content-box',
+          p: '6px',
+          w: '16px',
+          h: '16px',
+          borderRadius: 'full',
+          bg: 'ui.accentSoft',
+          color: 'ui.accentText',
         },
-        transition: 'all 0.2s ease',
+        _hover: {
+          bg: { _light: 'rgba(201,138,46,0.18)', _dark: 'rgba(224,164,88,0.18)' },
+          borderColor: { _light: 'rgba(201,138,46,0.55)', _dark: 'rgba(224,164,88,0.5)' },
+        },
       },
       glass: {
         borderRadius: 'full',
@@ -88,46 +133,30 @@ export const buttonRecipe = defineRecipe({
         gap: 2.5,
         justifyContent: 'flex-start',
         borderRadius: 'xl',
-        bg: { _light: 'light.200', _dark: 'gray.850' },
+        bg: 'ui.surface',
+        color: 'ui.text',
         border: '1px solid',
-        borderColor: {
-          _light: 'light.400',
-          _dark: 'rgba(255,255,255,0.12)',
+        borderColor: 'ui.border',
+        _hover: {
+          borderColor: { _light: 'rgba(201,138,46,0.55)', _dark: 'rgba(224,164,88,0.5)' },
         },
-        color: { _light: 'brown.800', _dark: 'light.100' },
 
         '& .action-icon': {
           w: '30px',
-
           h: '30px',
-
           display: 'flex',
-
           alignItems: 'center',
-
           justifyContent: 'center',
-
           borderRadius: 'full',
-
-          bg: { _light: 'light.400', _dark: 'gray.700' },
-
-          color: { _light: 'brown.800', _dark: 'light.100' },
-
-          border: '1px solid',
-
-          borderColor: {
-            _light: 'light.500',
-
-            _dark: 'rgba(255,255,255,0.16)',
-          },
-
+          bg: 'ui.accentSoft',
+          color: 'ui.accentText',
           flexShrink: 0,
         },
 
         '& .action-divider': {
           w: '1px',
           h: '20px',
-          bg: { _light: 'light.500', _dark: 'rgba(255,255,255,0.16)' },
+          bg: 'ui.border',
           flexShrink: 0,
         },
       },
@@ -136,24 +165,17 @@ export const buttonRecipe = defineRecipe({
         px: 3.5,
         gap: 2,
         borderRadius: 'xl',
-        bg: { _light: 'light.200', _dark: 'gray.850' },
+        bg: 'ui.surface',
+        color: 'ui.text',
         border: '1px solid',
-        borderColor: {
-          _light: 'light.400',
-          _dark: 'rgba(255,255,255,0.12)',
+        borderColor: 'ui.border',
+        _hover: {
+          borderColor: { _light: 'rgba(201,138,46,0.55)', _dark: 'rgba(224,164,88,0.5)' },
         },
-        borderBottomWidth: '2px',
-        borderBottomColor: {
-          _light: 'light.500',
-          _dark: 'rgba(139,115,85,0.55)',
-        },
-        color: { _light: 'brown.800', _dark: 'light.100' },
 
         '& svg': {
           fontSize: '18px',
-
-          color: { _light: 'brown.700', _dark: 'brown.300' },
-
+          color: 'ui.accentText',
           transition: 'fill 0.15s ease',
         },
       },

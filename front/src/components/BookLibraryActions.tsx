@@ -37,7 +37,10 @@ const BookLibraryActions = ({
   const [actionContent, setActionContent] = useState<LibraryAction | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const currentAction = book.status ? 'edit' : 'add';
+  const isStoredBook = (book: Book | GoogleBook): book is Book => typeof book.id === 'number';
+  const status = 'status' in book ? book.status : undefined;
+  const currentAction = status ? 'edit' : 'add';
+  const storedBook = isStoredBook(book) ? book : undefined;
 
   const handleOpenAction = (action: LibraryAction) => {
     setIsOpen(true);
@@ -75,24 +78,23 @@ const BookLibraryActions = ({
         );
 
       case 'edit':
-        return (
+        return isStoredBook(book) ? (
           <EditBookActions
             book={book}
             onStatusChange={onStatusChange}
-            onActionChange={setActionContent}
             onCloseAction={handleCloseAction}
           />
-        );
+        ) : null;
 
       case 'rate':
-        return (
+        return isStoredBook(book) ? (
           <RateBookActions
             book={book}
             onRatingChange={onRatingChange}
             onReadingDatesChange={onReadingDatesChange}
             onCloseAction={handleCloseAction}
           />
-        );
+        ) : null;
 
       default:
         return null;
@@ -120,7 +122,8 @@ const BookLibraryActions = ({
         <BookActionTrigger
           variant={variant}
           currentAction={currentAction}
-          book={book}
+          status={storedBook?.status}
+          rating={storedBook?.rating}
           onOpenAction={handleOpenAction}
         />
 
@@ -147,7 +150,8 @@ const BookLibraryActions = ({
       <BookActionTrigger
         variant={variant}
         currentAction={currentAction}
-        book={book}
+        status={storedBook?.status}
+        rating={storedBook?.rating}
         onOpenAction={handleOpenAction}
       />
 
