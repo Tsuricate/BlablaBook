@@ -1,4 +1,3 @@
-// components/AppBreadcrumb.tsx
 import { Breadcrumb } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router';
 

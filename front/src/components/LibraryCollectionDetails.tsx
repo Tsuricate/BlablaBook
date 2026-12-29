@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useLibrary } from '../context/LibraryContext';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 
-import { Box, Text, HStack } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 import BookCardList from './BookCardList';
 import { slugify } from '../utils/stringUtils';
 import type { Status } from '@/types/book';
-import { MdOutlineArrowBackIosNew } from 'react-icons/md';
 
 const getStatusFromSlug = (slug: string, t: any): Status | undefined => {
   const map: Record<string, Status> = {
@@ -23,7 +22,6 @@ const LibraryCollectionDetails = () => {
   const { t, i18n } = useTranslation('book');
   const { collection: slug } = useParams<{ collection: string }>();
   const { getCollection, fetchNextPage } = useLibrary();
-  const navigate = useNavigate();
 
   const status = slug ? getStatusFromSlug(slug, t) : undefined;
   const collectionKey = status;
@@ -55,28 +53,13 @@ const LibraryCollectionDetails = () => {
 
   const books = collectionBooks.items.map((item) => item.book);
 
-  const BackToCollections = () => (
-    <HStack
-      mt={6}
-      cursor="pointer"
-      onClick={() => navigate('/library/collections')}
-      gap={2}
-      opacity={0.85}
-      _hover={{ opacity: 1 }}
-    >
-      <MdOutlineArrowBackIosNew />
-      <Text>{t('library.actions.backToCollections')}</Text>
-    </HStack>
-  );
-
   if (isInitialLoading) {
-    return <BookCardList books={[]} singleColumnMobile isLoading />;
+    return <BookCardList books={[]} isLoading />;
   }
 
   if (isEmpty) {
     return (
       <Box>
-        <BackToCollections />
         <Text>{t('library.emptyCollection')}</Text>
       </Box>
     );
@@ -84,8 +67,7 @@ const LibraryCollectionDetails = () => {
 
   return (
     <Box w="100%">
-      <BackToCollections />
-      <BookCardList books={books} singleColumnMobile isLoading={false} />
+      <BookCardList books={books} isLoading={false} />
       <div ref={sentinelRef} />
     </Box>
   );

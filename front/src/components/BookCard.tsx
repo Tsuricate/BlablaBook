@@ -1,42 +1,49 @@
-import { Box, Text, Image, Heading, Flex, Show, useBreakpointValue } from '@chakra-ui/react';
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router';
-import { slugify } from '../utils/stringUtils';
-import noBookCover from '../assets/noBookCover.jpg';
-import type { Book } from '../types/book';
 
-import BookCardActions from './BookCardActions';
-import EditBookActions from './EditBookActions';
+import { Box, Text, Image, Heading, Flex, Show } from '@chakra-ui/react';
+import BookLibraryActions from './BookLibraryActions';
+import { BookCoverPlaceholder } from './BookCoverPlaceholder';
+
+import { slugify } from '../utils/stringUtils';
+import type { Book, GoogleBook, Status } from '../types/book';
 
 interface BookCardProps {
-  book: Book;
+  book: Book | GoogleBook;
 }
 
 const BookCard = ({ book }: BookCardProps) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const { title, authors, averageRating, imageLinks, categories } = book;
+  const { title, authors, imageLinks, categories } = book;
+  const [updatedBook, setUpdatedBook] = useState(book);
 
   const firstCategory = categories?.[0] ?? 'uncategorized';
   const rootCategory = firstCategory.split('/')[0].trim();
   const slugCategory = slugify(rootCategory);
 
   const isLibraryPage = pathname.startsWith('/library');
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const mode = isLibraryPage ? (isMobile ? 'libraryMobile' : 'libraryDesktop') : 'default';
 
   const handleClick = () => {
     navigate(`/books/${slugCategory}/${book.googleBookId}`);
+  };
+
+  const updateBookStatusLocally = (status: Status) => {
+    setUpdatedBook((prev) => (prev ? { ...prev, status } : prev));
+  };
+
+  const updateBookLocally = (bookId: number) => {
+    setUpdatedBook((prev) => ({ ...prev, id: bookId }));
   };
 
   return (
     <Flex
       role="group"
       position="relative"
-      direction={isLibraryPage ? { base: 'row', md: 'column' } : 'column'}
-      gapX={6}
-      gapY={3}
-      align={{ base: 'center', md: 'start' }}
+      direction="column"
+      gap={3}
+      align="start"
       minW={{ base: '140px', md: '160px' }}
       cursor="pointer"
       transition="transform 0.25s ease"
@@ -44,8 +51,8 @@ const BookCard = ({ book }: BookCardProps) => {
     >
       <Box
         position="relative"
-        h={{ base: '220px', md: '260px' }}
-        width={isMobile ? '140px' : '170px'}
+        w="100%"
+        aspectRatio="2 / 3"
         borderRadius="xl"
         overflow="hidden"
         borderWidth="1px"
@@ -62,14 +69,18 @@ const BookCard = ({ book }: BookCardProps) => {
           },
         }}
       >
-        <Image
-          src={imageLinks?.thumbnail || noBookCover}
-          alt={title}
-          objectFit="fill"
-          w="100%"
-          h="100%"
-          onClick={handleClick}
-        />
+        {imageLinks?.thumbnail ? (
+          <Image
+            src={imageLinks.thumbnail}
+            alt={title}
+            objectFit="fill"
+            w="100%"
+            h="100%"
+            onClick={handleClick}
+          />
+        ) : (
+          <BookCoverPlaceholder title={title} onClick={handleClick} />
+        )}
 
         <Box
           position="absolute"
@@ -84,45 +95,25 @@ const BookCard = ({ book }: BookCardProps) => {
           }}
         />
 
-        {averageRating && (
-          <Box
-            position="absolute"
-            top={2}
-            left={2}
-            bg={{ _light: 'rgba(255,255,255,0.88)', _dark: 'rgba(0,0,0,0.60)' }}
-            color={{ _light: 'black', _dark: 'white' }}
-            backdropFilter="blur(8px)"
-            px={2}
-            py={1}
-            borderRadius="md"
-            fontSize="xs"
-            fontWeight="semibold"
-            borderWidth="1px"
-            borderColor={{ _light: 'rgba(0,0,0,0.06)', _dark: 'rgba(255,255,255,0.10)' }}
-          >
-            ⭐ {averageRating}
-          </Box>
-        )}
-
-        <BookCardActions mode={mode} book={book} />
+        <BookLibraryActions
+          book={updatedBook}
+          variant="icon"
+          onStatusChange={updateBookStatusLocally}
+          onBookAdded={updateBookLocally}
+        />
       </Box>
 
-      <Box textAlign="left" position="relative" flex="1">
-        <Heading size={{ base: 'md', md: 'sm' }} fontWeight="medium" lineClamp={2}>
+      <Box textAlign="left" position="relative" w="100%">
+        <Heading size="sm" fontWeight="medium" lineClamp={2}>
           {title}
         </Heading>
 
         <Show when={isLibraryPage}>
-          <Text fontSize={{ base: 'md', md: 'sm' }} opacity={0.75}>
+          <Text fontSize="sm" opacity={0.75} lineClamp={1}>
             {authors?.join(', ')}
           </Text>
         </Show>
       </Box>
-      {isLibraryPage && isMobile && (
-        <Box position="absolute" top={0} right={0}>
-          <EditBookActions book={book} />
-        </Box>
-      )}
     </Flex>
   );
 };

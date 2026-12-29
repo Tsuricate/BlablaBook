@@ -41,8 +41,6 @@ model RefreshToken {
 model Book {
   id            Int            @id @default(autoincrement())
   title         String
-  averageRating Float?         @map("average_rating")
-  ratingCount   Int            @default(0) @map("rating_count")
   imageLinks    Json?          @map("image_links")
   language      String?
   description   String?
@@ -58,7 +56,7 @@ model Book {
   users         UserBook[]
   authors       BookAuthor[]
   categories    BookCategory[]
- 
+  collections   BookCollection[]
 
   @@map("book")
 }
@@ -93,10 +91,21 @@ model Category {
   @@map("category")
 }
 
+model Collection {
+  id        Int            @id @default(autoincrement())
+  key       String         @unique
+  books     BookCollection[]
+
+  @@map("collection")
+}
+
 model UserBook {
   userId Int           @map("user_id")
   bookId Int           @map("book_id")
   status ReadingStatus @default(wishlist)
+  rating Float?
+  startedAt DateTime?  @map("started_at")
+  finishedAt DateTime? @map("finished_at")
   book   Book          @relation(fields: [bookId], references: [id])
   user   User          @relation(fields: [userId], references: [id])
 
@@ -123,3 +132,15 @@ model BookCategory {
   @@id([bookId, categoryId])
   @@map("book_has_category")
 }
+
+model BookCollection {
+  bookId        Int      @map("book_id")
+  collectionId  Int      @map("collection_id")
+  book          Book     @relation(fields: [bookId], references: [id])
+  collection    Collection @relation(fields: [collectionId], references: [id])
+
+  @@id([bookId, collectionId])
+  @@map("book_has_collection")
+}
+
+
